@@ -50,7 +50,7 @@ Python 3.12, FastAPI on localhost, the Claude API, faster-whisper, Win32 calls t
 
 ## What the tests prove
 
-85 tests run on every push, on Linux and on a real Windows machine. [Full results](docs/test-results.txt).
+85 tests run on every push, on Linux and on a real Windows machine. The latest Windows run: 84 passed, 1 skipped. [Full results](docs/test-results.txt).
 
 - On Windows, a spoken command is synthesised, detected, turned into text by Whisper and recognised as addressed to JARVIS
 - On Windows, actual Notepad windows are moved, minimised, restored and closed, and the start script installs everything from nothing

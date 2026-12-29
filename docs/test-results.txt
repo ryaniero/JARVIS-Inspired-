@@ -1,0 +1,90 @@
+Test run of 29 December 2026 on GitHub Actions (private repo).
+Windows Server 2025, Python 3.12: 84 passed, 1 skipped (the test machine has no sound device).
+Ubuntu, Python 3.12: 72 passed; the Windows-only files were skipped.
+
+Windows run:
+test_brain.py::test_a_tool_runs_and_its_result_goes_back PASSED
+test_brain.py::test_shutdown_needs_a_click_and_the_model_cannot_click PASSED
+test_brain.py::test_web_text_cannot_trigger_actions PASSED
+test_brain.py::test_unattended_turns_can_only_read PASSED
+test_brain.py::test_stopping_mid_answer_keeps_a_valid_history PASSED
+test_brain.py::test_long_conversations_stay_valid PASSED
+test_brain.py::test_errors_are_explained[401-bad-refused the API key] PASSED
+test_brain.py::test_errors_are_explained[400-Your credit balance is too low-no API credit] PASSED
+test_brain.py::test_errors_are_explained[404-x-error 404] PASSED
+test_brain.py::test_daily_limit_stops_spending PASSED
+test_brain.py::test_bad_tool_input_is_reported_not_raised PASSED
+test_brain.py::test_name_mode_ignores_talk_meant_for_others PASSED
+test_brain.py::test_reminder_is_spoken_and_logged PASSED
+test_brain.py::test_a_countdown_can_be_cancelled_without_a_click PASSED
+test_brain.py::test_a_refused_secret_is_not_written_to_the_log PASSED
+test_core.py::test_settings_survive_a_restart_and_reject_nonsense PASSED
+test_core.py::test_vault_never_leaves_its_folder PASSED
+test_core.py::test_rest_of_vault_is_closed_until_allowed PASSED
+test_core.py::test_titles_are_safe_file_names PASSED
+test_core.py::test_deleted_notes_go_to_obsidians_trash PASSED
+test_core.py::test_memory_round_trip PASSED
+test_core.py::test_facts_typed_in_obsidian_count PASSED
+test_core.py::test_secrets_are_refused PASSED
+test_core.py::test_next_time[weekdays 08:30-2026-12-25T09:00-2026-12-28T08:30] PASSED
+test_core.py::test_next_time[daily 21:00-2026-12-29T10:00-2026-12-29T21:00] PASSED
+test_core.py::test_next_time[mon, thu 18:00-2026-12-29T10:00-2026-12-31T18:00] PASSED
+test_core.py::test_next_time[Monday and Friday 07:00-2026-12-29T10:00-2027-01-01T07:00] PASSED
+test_core.py::test_next_time[monthly 31 09:00-2027-02-01T00:00-2027-02-28T09:00] PASSED
+test_core.py::test_next_time[once 2027-01-05 14:00-2026-12-29T10:00-2027-01-05T14:00] PASSED
+test_core.py::test_unclear_times_are_refused[] PASSED
+test_core.py::test_unclear_times_are_refused[08:30] PASSED
+test_core.py::test_unclear_times_are_refused[tomorrow 9:00] PASSED
+test_core.py::test_unclear_times_are_refused[every 1 minutes] PASSED
+test_core.py::test_unclear_times_are_refused[daily 25:00] PASSED
+test_core.py::test_unclear_times_are_refused[once 2027-02-30 10:00] PASSED
+test_core.py::test_unclear_times_are_refused[monthly 0 09:00] PASSED
+test_core.py::test_routine_runs_once_then_waits PASSED
+test_core.py::test_once_switches_itself_off_and_every_does_not_pile_up PASSED
+test_core.py::test_routine_note_edited_by_hand PASSED
+test_core.py::test_quiet_hours_cross_midnight PASSED
+test_core.py::test_gate_rules PASSED
+test_core.py::test_an_approval_works_once_and_expires PASSED
+test_core.py::test_name_must_come_first[Jarvis, open Chrome.-True-open Chrome.] PASSED
+test_core.py::test_name_must_come_first[Hey Jarvis what's the time?-True-what's the time?] PASSED
+test_core.py::test_name_must_come_first[Jervis stop-True-stop] PASSED
+test_core.py::test_name_must_come_first[Jarvis.-True-] PASSED
+test_core.py::test_name_must_come_first[Open Chrome, Jarvis-False-None] PASSED
+test_core.py::test_name_must_come_first[I told Jarvis already-False-None] PASSED
+test_core.py::test_name_must_come_first[Harvest the crops-False-None] PASSED
+test_core.py::test_name_must_come_first[-False-None] PASSED
+test_core.py::test_sentences_are_cut_for_speaking PASSED
+test_core.py::test_segmenter_cuts_on_silence PASSED
+test_core.py::test_quotes_must_really_be_on_the_page PASSED
+test_core.py::test_report_check_numbers_sources_and_flags_gaps PASSED
+test_core.py::test_properties_split PASSED
+test_real.py::test_real_speech_becomes_text PASSED
+test_real.py::test_installed_apps_open PASSED
+test_real.py::test_start_script_runs_from_nothing PASSED
+test_research.py::test_private_addresses_are_refused[http://127.0.0.1/] PASSED
+test_research.py::test_private_addresses_are_refused[http://localhost:8765/] PASSED
+test_research.py::test_private_addresses_are_refused[http://192.168.1.1/] PASSED
+test_research.py::test_private_addresses_are_refused[http://169.254.169.254/latest] PASSED
+test_research.py::test_private_addresses_are_refused[http://[::1]/] PASSED
+test_research.py::test_private_addresses_are_refused[http://[::ffff:10.0.0.1]/] PASSED
+test_research.py::test_private_addresses_are_refused[http://2130706433/] PASSED
+test_research.py::test_private_addresses_are_refused[file:///etc/passwd] PASSED
+test_research.py::test_private_addresses_are_refused[ftp://a.com/] PASSED
+test_research.py::test_private_addresses_are_refused[http://user@a.com/] PASSED
+test_research.py::test_redirects_are_checked_too PASSED
+test_research.py::test_report_keeps_only_quotes_that_exist PASSED
+test_research.py::test_research_continues_after_a_restart PASSED
+test_research.py::test_no_evidence_means_no_report PASSED
+test_server.py::test_only_the_window_gets_in PASSED
+test_server.py::test_other_websites_are_refused PASSED
+test_server.py::test_the_key_never_reaches_the_window PASSED
+test_windows.py::test_found_by_name_and_not_by_a_wrong_one PASSED
+test_windows.py::test_minimise_restore_maximise PASSED
+test_windows.py::test_restore_picks_the_minimised_one_of_two PASSED
+test_windows.py::test_halves_of_the_screen PASSED
+test_windows.py::test_monitors PASSED
+test_windows.py::test_focus PASSED
+test_windows.py::test_close PASSED
+test_windows.py::test_own_window_is_never_a_target PASSED
+test_windows.py::test_app_names PASSED
+test_windows.py::test_volume_is_read_back SKIPPED (no sound de...)

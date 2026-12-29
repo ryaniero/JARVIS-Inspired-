@@ -1,5 +1,5 @@
-Test run of 29 December 2026 on GitHub Actions (private repo).
-Windows Server 2025, Python 3.12: 117 passed, 1 skipped (the test machine has no sound device).
+Test run of 30 December 2026 (Singapore time) on GitHub Actions (private repo).
+Windows Server 2025, Python 3.12: 119 passed, 1 skipped (the test machine has no sound device).
 Ubuntu, Python 3.12: 90 passed; the Windows-only files were skipped.
 
 Windows run:
@@ -93,7 +93,9 @@ test_real.py::test_other_talk_does_not_wake_it[David] PASSED
 test_real.py::test_other_talk_does_not_wake_it[Zira] PASSED
 test_real.py::test_noise_does_not_wake_it PASSED
 test_real.py::test_installed_apps_open PASSED
-test_real.py::test_start_script_runs_from_nothing PASSED
+test_real.py::test_start_script[nothing] PASSED
+test_real.py::test_start_script[an older version] PASSED
+test_real.py::test_start_script[the same version] PASSED
 test_research.py::test_private_addresses_are_refused[http://127.0.0.1/] PASSED
 test_research.py::test_private_addresses_are_refused[http://localhost:8765/] PASSED
 test_research.py::test_private_addresses_are_refused[http://192.168.1.1/] PASSED

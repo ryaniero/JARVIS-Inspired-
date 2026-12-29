@@ -24,7 +24,7 @@ A larger comparison used 109 synthetic speakers in four kinds of room. With othe
 
 ## Consequences
 
-- With others talking, it wakes 89% of the time by name alone (from 0%). In 109 such calls, it never took a bystander's words as the request.
+- With others talking, it wakes 89% of the time by name alone (from 0%). In 109 such calls, it never took a bystander's words as the request. A command spoken over other voices is harder: 28% were understood fully, and the text can mix in other people's words.
 - No false wakes in 5.4 hours of people reading aloud, and Whisper was needed for 2 of 2,620 recordings.
 - Names that sound alike can wake it: "Hey Travis" did in 15 of 33 tries. Raising the threshold would lose real calls, so this was accepted.
 - An early version of this change woke more often but cut commands short: full understanding in a quiet room fell to between 50% and 69%. The same measurement caught it before release.

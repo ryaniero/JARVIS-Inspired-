@@ -51,7 +51,7 @@ Python 3.12, FastAPI on localhost, the Claude API, faster-whisper, Win32 calls t
 
 ## What the tests prove
 
-118 tests run on every push, on Linux and on a real Windows machine. The latest Windows run: 117 passed, 1 skipped. [Full results](docs/test-results.txt).
+120 tests run on every push, on Linux and on a real Windows machine. The latest Windows run: 119 passed, 1 skipped. [Full results](docs/test-results.txt).
 
 - Waking was measured with 109 synthetic voices and 5.4 hours of real people reading aloud: see the table below
 - On Windows, actual Notepad windows are moved, minimised, restored and closed, and the start script installs everything from nothing
@@ -79,7 +79,7 @@ The first version passed its own tests. Only this measurement showed that it nev
 - The tests use a stand-in for the Claude API. The app has not yet been run with a live key
 - Tested on Windows Server 2025 in CI, not yet on a Windows 10 or 11 desktop. Changing the main volume is untested, because the test machine has no sound device
 - Waking was measured with synthetic voices, not yet with people calling it in a real room. Very similar names ("Hey Travis", "Hey Janice") can wake it
-- It often mishears commands said across a room or over other talk
+- It often mishears commands said across a room (34% fully right) or over other talk (28%), and the garbled text can include other people's words
 - Calling its name while it talks should stop it, but this has only been tested in simulation
 - It can't control programs that run as administrator
 - The gate resets when you next speak, while outside text stays in the conversation (see ADR-001)

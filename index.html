@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS: live demo</title>
+<meta name="description" content="A Windows voice assistant that checks what it did, asks before anything risky, and throws away quotes it can't find.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="about"><span>Live demo. The interface is the real one; Claude's answers are scripted and the PC, vault and web pages are simulated.</span><a href="https://github.com/ryaniero/jarvis-showcase">About this project</a></p>
+<aside class="sea">
+  <h1 id="name">JARVIS</h1>
+  <canvas id="chart" aria-hidden="true"></canvas>
+  <p id="state" role="status">Connecting</p>
+  <button id="hold" class="hold" type="button">Hold to talk</button>
+  <div class="modes" role="group" aria-label="How to start talking">
+    <button type="button" data-mode="push">Hold the button</button>
+    <button type="button" data-mode="name" id="mode-name">Say the name</button>
+  </div>
+  <p id="mode-note" class="small"></p>
+</aside>
+<main>
+  <nav id="tabs">
+    <button type="button" data-tab="talk">Talk</button>
+    <button type="button" data-tab="memory">Memory</button>
+    <button type="button" data-tab="routines">Routines</button>
+    <button type="button" data-tab="research">Research</button>
+    <button type="button" data-tab="activity">Activity</button>
+    <button type="button" data-tab="settings">Settings</button>
+  </nav>
+  <p id="offline" class="notice" hidden>JARVIS isn't running. Start it again and this window will reconnect.</p>
+
+  <section id="talk">
+    <div id="lines" aria-live="polite"></div>
+  </section>
+
+  <section id="memory" hidden>
+    <header><h2>What JARVIS remembers</h2><button type="button" class="plain" data-open="Memory">Open in Obsidian</button></header>
+    <form id="memory-add"><input name="text" aria-label="Fact to remember" placeholder="Add a fact, such as: Prefers morning meetings" maxlength="500" required>
+      <input name="topic" aria-label="Topic" placeholder="Topic" maxlength="40"><button>Remember</button></form>
+    <div id="facts"></div>
+  </section>
+
+  <section id="routines" hidden>
+    <header><h2>Routines</h2></header>
+    <form id="routine-form" class="fields">
+      <label>Name <input name="name" maxlength="80" required></label>
+      <label>When <input name="when" placeholder="weekdays 08:30" required list="when-examples"></label>
+      <datalist id="when-examples"><option value="daily 08:30"><option value="weekdays 08:30"><option value="mon, thu 18:00"><option value="monthly 1 09:00"><option value="every 45 minutes"><option value="startup"></datalist>
+      <label>Do <select name="do"><option value="say">Say this</option><option value="ask">Answer this</option><option value="research">Research this</option></select></label>
+      <label class="wide">Text <textarea name="body" rows="2" required></textarea></label>
+      <div class="wide row"><button>Save routine</button><button type="button" class="plain" id="routine-clear" hidden>Cancel editing</button></div>
+    </form>
+    <div id="routine-rows"></div>
+  </section>
+
+  <section id="research" hidden>
+    <header><h2>Research</h2></header>
+    <form id="research-form"><textarea name="question" rows="2" aria-label="What to research" placeholder="What should be researched?" required></textarea><button>Start research</button></form>
+    <p class="small">Each quote is looked up in the page it came from, and thrown away if it isn't there. A report usually takes several minutes.</p>
+    <div id="jobs"></div>
+  </section>
+
+  <section id="activity" hidden>
+    <header><h2>What JARVIS did</h2><button type="button" class="plain" data-open="Log">Open in Obsidian</button></header>
+    <div id="ledger"></div>
+  </section>
+
+  <section id="settings" hidden>
+    <h2>Settings</h2>
+    <h3>Claude</h3>
+    <form id="key-form" class="fields">
+      <p class="small wide" id="key-note"></p>
+      <div class="wide row"><button>Save key</button><button type="button" class="plain" id="key-remove">Remove key</button></div>
+    </form>
+    <div class="fields">
+      <label>Conversation model <select data-set="chat_model"></select></label>
+      <label>Research model <select data-set="research_model"></select></label>
+      <label>Daily spending limit (US$, 0 for none) <input data-set="daily_limit_usd" type="number" min="0" max="1000" step="0.5"></label>
+      <p class="small" id="spent"></p>
+    </div>
+    <h3>Obsidian</h3>
+    <div class="fields">
+      <label class="wide">Vault folder <input data-set="vault" list="vaults" placeholder="C:\Users\you\Documents\My vault" spellcheck="false"></label>
+      <datalist id="vaults"></datalist>
+      <p class="small wide" id="vault-note"></p>
+      <label class="check wide"><input type="checkbox" data-set="read_whole_vault"> Let JARVIS read the whole vault. Notes it reads are sent to Claude. It still writes only in its own folder.</label>
+    </div>
+    <h3>Voice</h3>
+    <div class="fields">
+      <label>Read answers aloud <select data-set="speak"><option value="voice">When I speak to it</option><option value="always">Always</option><option value="never">Never</option></select></label>
+      <label>Speech recognition <select data-set="whisper_model"></select></label>
+      <label class="wide">Voice <select data-set="voice" id="voice"></select></label>
+      <div class="wide row"><button type="button" id="voice-test">Play a sample</button></div>
+      <p class="small wide">Your speech is recognised on this PC. Voices marked online send the text of each answer to the browser's maker to be spoken.</p>
+    </div>
+    <h3>You and JARVIS</h3>
+    <div class="fields">
+      <label>Your name <input data-set="user_name" maxlength="40"></label>
+      <label>Its name <input data-set="name" maxlength="24"></label>
+      <label>Quiet from <input data-set="quiet_from" type="time"></label>
+      <label>Quiet until <input data-set="quiet_to" type="time"></label>
+      <p class="small wide">Quiet hours hold back repeating routines. A reminder set for an exact time still sounds.</p>
+      <label class="check wide"><input type="checkbox" data-set="stay_running"> Keep running when the window is closed, so routines still happen. The microphone is off while the window is closed.</label>
+    </div>
+  </section>
+
+  <div id="tries" aria-label="Things to try"></div>
+  <div id="approvals"></div>
+  <p id="problem" class="notice" role="alert" hidden></p>
+  <form id="compose">
+    <textarea id="text" rows="1" aria-label="Message" placeholder="Type a message"></textarea>
+    <button id="send">Send</button><button type="button" id="stop" hidden>Stop</button>
+    <button type="button" class="plain" id="fresh">New conversation</button>
+  </form>
+</main>
+<aside id="desk">
+  <h2>Simulated PC</h2>
+  <div class="pc"><div id="screen"><button type="button" id="cover" hidden></button></div><div id="tray"></div></div>
+  <h2>Simulated Obsidian vault</h2>
+  <div id="files"></div>
+</aside>
+<script src="demo.js"></script>
+</body>
+</html>

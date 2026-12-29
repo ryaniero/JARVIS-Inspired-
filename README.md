@@ -39,7 +39,7 @@ flowchart LR
   C --> V[Spoken answer]
 ```
 
-- **It wakes on "Hey Jarvis".** All nearby speech is recognised on the PC, and what doesn't include the name is dropped there. After an answer there are 10 seconds to reply without it.
+- **It wakes on "Hey Jarvis".** A 7 MB detector listens on the PC, and speech recognition runs only once the name is heard. It then follows the caller's voice when others are talking, and asks again instead of guessing. ([ADR-004](docs/adr/004-waking-by-name.md))
 - **It reports what it checked.** After moving a window, the program reads its position back. If it can't confirm the result, the answer says so.
 - **The model can't approve itself.** Restart, sleep and shutdown always wait for a click. After web or note text enters a turn, so does every other change. Routines that run alone can only read. ([ADR-001](docs/adr/001-approval-gate-in-code.md))
 - **Quotes must exist.** Code looks for each quote in the saved page and drops it if it isn't there. ([ADR-002](docs/adr/002-quotes-checked-by-code.md))
@@ -51,9 +51,9 @@ Python 3.12, FastAPI on localhost, the Claude API, faster-whisper, Win32 calls t
 
 ## What the tests prove
 
-107 tests run on every push, on Linux and on a real Windows machine. The latest Windows run: 106 passed, 1 skipped. [Full results](docs/test-results.txt).
+118 tests run on every push, on Linux and on a real Windows machine. The latest Windows run: 117 passed, 1 skipped. [Full results](docs/test-results.txt).
 
-- On Windows, two synthetic voices say "Hey Jarvis" in one breath with a command, alone, and with a pause after it: it wakes each time. Sixteen unrelated sentences, including "Hey Marcus" and "Travis, can you pass the salt?", and three kinds of noise don't wake it
+- Waking was measured with 109 synthetic voices and 5.4 hours of real people reading aloud: see the table below
 - On Windows, actual Notepad windows are moved, minimised, restored and closed, and the start script installs everything from nothing
 - Instructions planted in a web page can't open an app, save a memory or add a routine
 - An approval works once, expires, and can't be guessed or given by the model
@@ -63,12 +63,24 @@ Python 3.12, FastAPI on localhost, the Claude API, faster-whisper, Win32 calls t
 
 The real Windows run also caught a bug that emulation had missed: with two Notepad windows open, "restore Notepad" chose the wrong one and reported success. It is fixed and has its own test.
 
+### How well it wakes
+
+| | First version (Whisper alone) | Now |
+|---|---|---|
+| Quiet room, name and command | 99% woke, 93% fully understood | 100% woke, 95% fully understood |
+| Across a room with echo, name alone | 47% | 78% |
+| Others talking nearby, name alone | 0% | 89% |
+| False wakes in ordinary speech | none in 1.5 hours | none in 5.4 hours |
+
+The first version passed its own tests. Only this measurement showed that it never woke while other people were talking, because it was waiting for a silence that never came.
+
 ## Known limitations
 
 - The tests use a stand-in for the Claude API. The app has not yet been run with a live key
 - Tested on Windows Server 2025 in CI, not yet on a Windows 10 or 11 desktop. Changing the main volume is untested, because the test machine has no sound device
-- Waking was tested with synthetic voices, not yet with people, accents, distance or a TV in the room
-- You can't interrupt it by talking over it
+- Waking was measured with synthetic voices, not yet with people calling it in a real room. Very similar names ("Hey Travis", "Hey Janice") can wake it
+- It often mishears commands said across a room or over other talk
+- Calling its name while it talks should stop it, but this has only been tested in simulation
 - It can't control programs that run as administrator
 - The gate resets when you next speak, while outside text stays in the conversation (see ADR-001)
 
@@ -76,4 +88,4 @@ The real Windows run also caught a bug that emulation had missed: with two Notep
 
 Copyright (c) 2026 Ryan Iero. All rights reserved. See [LICENSE](LICENSE).
 
-JARVIS is a personal project with no connection to Marvel or Disney.
+The "Hey Jarvis" detector is by [LiveKit](https://github.com/livekit/livekit-wakeword), under Apache 2.0.JARVIS is a personal project with no connection to Marvel or Disney.

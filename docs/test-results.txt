@@ -1,6 +1,6 @@
 Test run of 29 December 2026 on GitHub Actions (private repo).
-Windows Server 2025, Python 3.12: 106 passed, 1 skipped (the test machine has no sound device).
-Ubuntu, Python 3.12: 83 passed; the Windows-only files were skipped.
+Windows Server 2025, Python 3.12: 117 passed, 1 skipped (the test machine has no sound device).
+Ubuntu, Python 3.12: 90 passed; the Windows-only files were skipped.
 
 Windows run:
 test_brain.py::test_a_tool_runs_and_its_result_goes_back PASSED
@@ -19,6 +19,10 @@ test_brain.py::test_typing_does_not_open_the_microphone_to_everything PASSED
 test_brain.py::test_reminder_is_spoken_and_logged PASSED
 test_brain.py::test_a_countdown_can_be_cancelled_without_a_click PASSED
 test_brain.py::test_a_refused_secret_is_not_written_to_the_log PASSED
+test_brain.py::test_the_detector_decides_what_whisper_reads PASSED
+test_brain.py::test_stop_by_voice_costs_nothing PASSED
+test_brain.py::test_another_name_falls_back_to_whisper PASSED
+test_brain.py::test_in_a_noisy_room_a_reply_needs_the_name PASSED
 test_core.py::test_settings_survive_a_restart_and_reject_nonsense PASSED
 test_core.py::test_vault_never_leaves_its_folder PASSED
 test_core.py::test_rest_of_vault_is_closed_until_allowed PASSED
@@ -69,15 +73,22 @@ test_core.py::test_quotes_must_really_be_on_the_page PASSED
 test_core.py::test_report_check_numbers_sources_and_flags_gaps PASSED
 test_core.py::test_properties_split PASSED
 test_core.py::test_volume_numbers_are_put_right PASSED
+test_core.py::test_what_a_call_is_taken_to_mean PASSED
+test_core.py::test_the_caller_is_followed_when_others_keep_talking PASSED
+test_core.py::test_a_quieter_command_counts_in_a_quiet_room PASSED
 test_real.py::test_it_wakes[Hey Jarvis, put Chrome on the left.-chrome on the left-David] PASSED
 test_real.py::test_it_wakes[Hey Jarvis, put Chrome on the left.-chrome on the left-Zira] PASSED
 test_real.py::test_it_wakes[Hey Jarvis, what's the weather tomorrow?-weather tomorrow-David] PASSED
 test_real.py::test_it_wakes[Hey Jarvis, what's the weather tomorrow?-weather tomorrow-Zira] PASSED
-test_real.py::test_it_wakes[Jarvis, volume to thirty.-^vol(ume)?\\.? (to )?(thirty|30)\\.?$-David] PASSED
-test_real.py::test_it_wakes[Jarvis, volume to thirty.-^vol(ume)?\\.? (to )?(thirty|30)\\.?$-Zira] PASSED
+test_real.py::test_it_wakes[Hey Jarvis, volume to thirty.-vol(ume)?\\.? (to )?(thirty|30)-David] PASSED
+test_real.py::test_it_wakes[Hey Jarvis, volume to thirty.-vol(ume)?\\.? (to )?(thirty|30)-Zira] PASSED
 test_real.py::test_it_wakes[Hey Jarvis.-^$-David] PASSED
 test_real.py::test_it_wakes[Hey Jarvis.-^$-Zira] PASSED
+test_real.py::test_it_wakes[Hey Jarvis, stop.-^stop[.!]?$-David] PASSED
+test_real.py::test_it_wakes[Hey Jarvis, stop.-^stop[.!]?$-Zira] PASSED
 test_real.py::test_a_pause_after_the_name_is_fine PASSED
+test_real.py::test_it_wakes_while_others_are_talking[David] PASSED
+test_real.py::test_it_wakes_while_others_are_talking[Zira] PASSED
 test_real.py::test_other_talk_does_not_wake_it[David] PASSED
 test_real.py::test_other_talk_does_not_wake_it[Zira] PASSED
 test_real.py::test_noise_does_not_wake_it PASSED

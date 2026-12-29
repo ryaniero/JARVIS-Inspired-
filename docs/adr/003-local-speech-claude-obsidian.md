@@ -8,7 +8,7 @@ Some model APIs take live audio and answer in speech, which gives the fastest co
 
 ## Decision
 
-- **Hearing:** Whisper runs on the PC. In "say the name" mode, speech that doesn't start with the name is dropped there and never sent anywhere.
+- **Hearing:** Whisper runs on the PC. It waits for "Hey Jarvis"; speech without the name is dropped there and never sent anywhere, except for a 10-second reply window after it wakes or answers. The best-known ready-made model for this phrase, from openWakeWord, was passed over because its official models are licensed for non-commercial use only. The cost of using Whisper instead is about 0.7 seconds of processing for each thing said nearby, measured on a CI machine.
 - **Thinking:** Claude. A small, fast model holds the conversation and a stronger one does research.
 - **Speaking:** the browser's own voices.
 - **Memory:** Markdown notes in the user's Obsidian vault: one fact per line, one note per routine. The files are read fresh every time, so an edit in Obsidian counts at once.

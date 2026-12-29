@@ -1,6 +1,6 @@
 Test run of 29 December 2026 on GitHub Actions (private repo).
-Windows Server 2025, Python 3.12: 84 passed, 1 skipped (the test machine has no sound device).
-Ubuntu, Python 3.12: 72 passed; the Windows-only files were skipped.
+Windows Server 2025, Python 3.12: 106 passed, 1 skipped (the test machine has no sound device).
+Ubuntu, Python 3.12: 83 passed; the Windows-only files were skipped.
 
 Windows run:
 test_brain.py::test_a_tool_runs_and_its_result_goes_back PASSED
@@ -14,7 +14,8 @@ test_brain.py::test_errors_are_explained[400-Your credit balance is too low-no A
 test_brain.py::test_errors_are_explained[404-x-error 404] PASSED
 test_brain.py::test_daily_limit_stops_spending PASSED
 test_brain.py::test_bad_tool_input_is_reported_not_raised PASSED
-test_brain.py::test_name_mode_ignores_talk_meant_for_others PASSED
+test_brain.py::test_waking_by_voice PASSED
+test_brain.py::test_typing_does_not_open_the_microphone_to_everything PASSED
 test_brain.py::test_reminder_is_spoken_and_logged PASSED
 test_brain.py::test_a_countdown_can_be_cancelled_without_a_click PASSED
 test_brain.py::test_a_refused_secret_is_not_written_to_the_log PASSED
@@ -45,20 +46,41 @@ test_core.py::test_routine_note_edited_by_hand PASSED
 test_core.py::test_quiet_hours_cross_midnight PASSED
 test_core.py::test_gate_rules PASSED
 test_core.py::test_an_approval_works_once_and_expires PASSED
-test_core.py::test_name_must_come_first[Jarvis, open Chrome.-True-open Chrome.] PASSED
-test_core.py::test_name_must_come_first[Hey Jarvis what's the time?-True-what's the time?] PASSED
-test_core.py::test_name_must_come_first[Jervis stop-True-stop] PASSED
-test_core.py::test_name_must_come_first[Jarvis.-True-] PASSED
-test_core.py::test_name_must_come_first[Open Chrome, Jarvis-False-None] PASSED
-test_core.py::test_name_must_come_first[I told Jarvis already-False-None] PASSED
-test_core.py::test_name_must_come_first[Harvest the crops-False-None] PASSED
-test_core.py::test_name_must_come_first[-False-None] PASSED
+test_core.py::test_waking_words[Hey Jarvis, open Chrome.-True-open Chrome.] PASSED
+test_core.py::test_waking_words[Hey, Jarvis! What's the time?-True-What's the time?] PASSED
+test_core.py::test_waking_words[Hey Jarvis.-True-] PASSED
+test_core.py::test_waking_words[Hey Javis open chrome-True-open chrome] PASSED
+test_core.py::test_waking_words[Okay Jervis stop-True-stop] PASSED
+test_core.py::test_waking_words[Jarvis, open Chrome.-True-open Chrome.] PASSED
+test_core.py::test_waking_words[and then we went home. Hey Jarvis, volume to 30-True-volume to 30] PASSED
+test_core.py::test_waking_words[Hey Jarvis, hey Jarvis, stop-True-stop] PASSED
+test_core.py::test_waking_words[Travis, can you pass the salt?-False-None] PASSED
+test_core.py::test_waking_words[Hey Travis, over here-False-None] PASSED
+test_core.py::test_waking_words[Hey Marcus, how are you?-False-None] PASSED
+test_core.py::test_waking_words[Hey Charlie, look-False-None] PASSED
+test_core.py::test_waking_words[Open Chrome, Jarvis-False-None] PASSED
+test_core.py::test_waking_words[I told Jarvis already-False-None] PASSED
+test_core.py::test_waking_words[Harvest the crops-False-None] PASSED
+test_core.py::test_waking_words[hey-False-None] PASSED
+test_core.py::test_waking_words[-False-None] PASSED
 test_core.py::test_sentences_are_cut_for_speaking PASSED
 test_core.py::test_segmenter_cuts_on_silence PASSED
 test_core.py::test_quotes_must_really_be_on_the_page PASSED
 test_core.py::test_report_check_numbers_sources_and_flags_gaps PASSED
 test_core.py::test_properties_split PASSED
-test_real.py::test_real_speech_becomes_text PASSED
+test_core.py::test_volume_numbers_are_put_right PASSED
+test_real.py::test_it_wakes[Hey Jarvis, put Chrome on the left.-chrome on the left-David] PASSED
+test_real.py::test_it_wakes[Hey Jarvis, put Chrome on the left.-chrome on the left-Zira] PASSED
+test_real.py::test_it_wakes[Hey Jarvis, what's the weather tomorrow?-weather tomorrow-David] PASSED
+test_real.py::test_it_wakes[Hey Jarvis, what's the weather tomorrow?-weather tomorrow-Zira] PASSED
+test_real.py::test_it_wakes[Jarvis, volume to thirty.-^vol(ume)?\\.? (to )?(thirty|30)\\.?$-David] PASSED
+test_real.py::test_it_wakes[Jarvis, volume to thirty.-^vol(ume)?\\.? (to )?(thirty|30)\\.?$-Zira] PASSED
+test_real.py::test_it_wakes[Hey Jarvis.-^$-David] PASSED
+test_real.py::test_it_wakes[Hey Jarvis.-^$-Zira] PASSED
+test_real.py::test_a_pause_after_the_name_is_fine PASSED
+test_real.py::test_other_talk_does_not_wake_it[David] PASSED
+test_real.py::test_other_talk_does_not_wake_it[Zira] PASSED
+test_real.py::test_noise_does_not_wake_it PASSED
 test_real.py::test_installed_apps_open PASSED
 test_real.py::test_start_script_runs_from_nothing PASSED
 test_research.py::test_private_addresses_are_refused[http://127.0.0.1/] PASSED

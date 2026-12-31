@@ -12,7 +12,7 @@ Say "Hey Jarvis" and it can:
 
 It speaks through a 3D reactor core or a holographic head, and thinks with Gemini or Claude. The hard part was trust: how do you let an AI act on your computer without having to take its word for it?
 
-**[▶ Try the live demo](https://ryaniero.github.io/jarvis-showcase/)**: no login, no install. Click a suggestion, type, or choose **Say "Hey Jarvis"** and talk (Chrome or Edge).
+**[▶ Try the live demo](https://ryaniero.github.io/JARVIS-Inspired-/)**: no login, no install. Click a suggestion, type, or choose **Say "Hey Jarvis"** and talk (Chrome or Edge).
 
 ![Walkthrough: two windows move into place, a WhatsApp message waits for approval before it is sent, a web page's hidden instructions are stopped, and a research report throws away an invented quote](docs/walkthrough.gif)
 

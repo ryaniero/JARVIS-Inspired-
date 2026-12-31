@@ -1,6 +1,6 @@
-Test run of 30 December 2026 (Singapore time) on GitHub Actions (private repo).
-Windows Server 2025, Python 3.12: 119 passed, 1 skipped (the test machine has no sound device).
-Ubuntu, Python 3.12: 90 passed; the Windows-only files were skipped.
+Test run of 31 December 2026 (Singapore time) on GitHub Actions (private repo).
+Windows Server 2025, Python 3.12: 148 passed, 1 skipped (the test machine has no sound device).
+Ubuntu, Python 3.12: 115 passed; the Windows-only files were skipped.
 
 Windows run:
 test_brain.py::test_a_tool_runs_and_its_result_goes_back PASSED
@@ -23,6 +23,7 @@ test_brain.py::test_the_detector_decides_what_whisper_reads PASSED
 test_brain.py::test_stop_by_voice_costs_nothing PASSED
 test_brain.py::test_another_name_falls_back_to_whisper PASSED
 test_brain.py::test_in_a_noisy_room_a_reply_needs_the_name PASSED
+test_brain.py::test_the_connection_test_sends_what_the_app_sends PASSED
 test_core.py::test_settings_survive_a_restart_and_reject_nonsense PASSED
 test_core.py::test_vault_never_leaves_its_folder PASSED
 test_core.py::test_rest_of_vault_is_closed_until_allowed PASSED
@@ -76,6 +77,30 @@ test_core.py::test_volume_numbers_are_put_right PASSED
 test_core.py::test_what_a_call_is_taken_to_mean PASSED
 test_core.py::test_the_caller_is_followed_when_others_keep_talking PASSED
 test_core.py::test_a_quieter_command_counts_in_a_quiet_room PASSED
+test_gemini.py::test_a_tool_runs_and_its_result_goes_back PASSED
+test_gemini.py::test_shutdown_and_messages_need_a_click PASSED
+test_gemini.py::test_unknown_or_shared_names_are_not_guessed PASSED
+test_gemini.py::test_private_notes_stay_here_unless_allowed PASSED
+test_gemini.py::test_changing_brain_starts_a_new_conversation PASSED
+test_gemini.py::test_search_text_cannot_trigger_actions PASSED
+test_gemini.py::test_the_next_model_takes_over_when_one_is_used_up PASSED
+test_gemini.py::test_running_out_is_explained PASSED
+test_gemini.py::test_refusals_and_cut_answers PASSED
+test_gemini.py::test_live_hears_acts_and_speaks PASSED
+test_gemini.py::test_live_obeys_the_same_gate PASSED
+test_gemini.py::test_live_falls_back_to_this_pc PASSED
+test_gemini.py::test_live_works_before_the_speech_model_is_there PASSED
+test_gemini.py::test_an_action_is_never_done_twice PASSED
+test_gemini.py::test_interrupting_live_voice PASSED
+test_gemini.py::test_only_speech_meant_for_it_is_sent PASSED
+test_gemini.py::test_connection_checks_name_what_fails PASSED
+test_gemini.py::test_live_search_is_the_second_choice PASSED
+test_gemini.py::test_wifi_comes_back_on_without_the_internet PASSED
+test_gemini.py::test_research_says_why_it_needs_claude PASSED
+test_gemini.py::test_briefing PASSED
+test_gemini.py::test_contacts_keep_what_the_user_wrote PASSED
+test_gemini.py::test_numbers_stay_private_even_when_notes_are_shared PASSED
+test_gemini.py::test_older_settings_keep_their_brain PASSED
 test_real.py::test_it_wakes[Hey Jarvis, put Chrome on the left.-chrome on the left-David] PASSED
 test_real.py::test_it_wakes[Hey Jarvis, put Chrome on the left.-chrome on the left-Zira] PASSED
 test_real.py::test_it_wakes[Hey Jarvis, what's the weather tomorrow?-weather tomorrow-David] PASSED
@@ -122,4 +147,8 @@ test_windows.py::test_focus PASSED
 test_windows.py::test_close PASSED
 test_windows.py::test_own_window_is_never_a_target PASSED
 test_windows.py::test_app_names PASSED
-test_windows.py::test_volume_is_read_back SKIPPED (no sound de...)
+test_windows.py::test_volume_is_read_back SKIPPED
+test_windows.py::test_shortcuts_reach_the_named_app PASSED
+test_windows.py::test_a_message_is_only_sent_into_its_own_app PASSED
+test_windows.py::test_brightness_and_radios_answer_honestly PASSED
+test_windows.py::test_window_titles_for_unread_counts PASSED

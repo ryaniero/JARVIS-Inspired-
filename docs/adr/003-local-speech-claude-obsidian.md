@@ -1,6 +1,6 @@
 # ADR-003: Recognise speech on the PC, think with Claude, remember in Obsidian
 
-**Status:** accepted, December 2026
+**Status:** accepted, December 2026. [ADR-005](005-two-brains.md) adds a second brain and live voice; this describes Claude, and what happens when live voice is off.
 
 ## Context
 
@@ -15,7 +15,7 @@ Some model APIs take live audio and answer in speech, which gives the fastest co
 
 ## Consequences
 
-- Microphone audio never leaves the PC.
+- Microphone audio never leaves the PC in this mode.
 - There is a short pause before each answer.
 - The user can read, correct and delete everything the assistant knows, with a tool they already have.
 - The program writes only in its own folder of the vault. Reading the rest is off by default.

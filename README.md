@@ -1,6 +1,16 @@
 # JARVIS
 
-A voice assistant for Windows that controls your PC, writes your messages, briefs you in the morning, remembers in Obsidian and researches with checked quotes. Gemini or Claude does the thinking. It is built around one question: how do you let an AI act on your computer without having to take its word for it?
+**Built and designed by Ryan Iero, inspired by Iron Man's J.A.R.V.I.S.** A Windows voice assistant that carries out what you ask instead of only talking about it.
+
+Say "Hey Jarvis" and it can:
+
+- **Run your PC:** open and close apps, arrange windows, change the volume and brightness, switch Wi-Fi and Bluetooth, restart or shut down
+- **Write to people:** draft a WhatsApp or Telegram message, show it to you, and send it when you click Allow
+- **Start your day:** a spoken briefing with the weather, your reminders, unread chats and headlines
+- **Remember:** what you tell it, kept as plain notes in your own Obsidian vault
+- **Research:** cited reports in which every quote has been found word for word on its page
+
+It speaks through a 3D reactor core or a holographic head, and thinks with Gemini or Claude. The hard part was trust: how do you let an AI act on your computer without having to take its word for it?
 
 **[▶ Try the live demo](https://ryaniero.github.io/jarvis-showcase/)**: no login, no install. Click a suggestion, type, or choose **Say "Hey Jarvis"** and talk (Chrome or Edge).
 
@@ -95,4 +105,4 @@ The first version passed its own tests. Only this measurement showed that it nev
 
 Copyright (c) 2026 Ryan Iero. All rights reserved. See [LICENSE](LICENSE).
 
-The "Hey Jarvis" detector is by [LiveKit](https://github.com/livekit/livekit-wakeword), under Apache 2.0. JARVIS is a personal project with no connection to Marvel or Disney.
+The "Hey Jarvis" detector is by [LiveKit](https://github.com/livekit/livekit-wakeword), under Apache 2.0. JARVIS is a personal project inspired by the assistant in the Iron Man films. Apart from the name, it uses nothing from them, and it has no connection to Marvel or Disney.

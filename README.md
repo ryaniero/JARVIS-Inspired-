@@ -58,6 +58,10 @@ flowchart LR
 - **Quotes must exist.** Code looks for each quote in the saved page and drops it if it isn't there. ([ADR-002](docs/adr/002-quotes-checked-by-code.md))
 - **You own the memory.** Facts, routines, reports and the activity log are plain Markdown in your vault. ([ADR-003](docs/adr/003-local-speech-claude-obsidian.md))
 
+## Design
+
+The interface is a head-up display: near-black, cyan, and translucent panels. Amber and red are kept for the moments that matter. Amber means an action is waiting for your OK or couldn't be confirmed, and red means something failed. ([Design system](docs/design-system.md))
+
 ## Stack
 
 Python 3.12, FastAPI on localhost, the Gemini API (streaming text and live voice over WebSocket), the Claude API, faster-whisper, Win32 and WinRT calls, Markdown files for storage, and a plain JavaScript interface with no framework. The reactor core and the head are drawn in 3D on an ordinary canvas, without a graphics library.
